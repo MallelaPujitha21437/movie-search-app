@@ -1,0 +1,67 @@
+/* 🌙 DARK THEME */
+body {
+  background-color: #141414;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+h2 {
+  color: #e50914;
+  font-weight: bold;
+}
+
+/* Input */
+input {
+  background-color: #222;
+  color: white;
+  border: none;
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+/* Button */
+button {
+  background-color: #e50914 !important;
+  border: none !important;
+}
+
+/* Cards */
+.card {
+  background-color: #1f1f1f;
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Netflix Hover Effect */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.6);
+}
+
+/* Movie text */
+.card h6 {
+  color: #fff;
+}
+
+.card p {
+  color: #bbb;
+}
+
+/* Image */
+.card img {
+  height: 350px;
+  object-fit: cover;
+}
+
+/* Details Page */
+img {
+  border-radius: 10px;
+}
+
+.btn-warning {
+  background-color: #e50914;
+  border: none;
+}
