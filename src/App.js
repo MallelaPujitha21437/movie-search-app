@@ -9,20 +9,20 @@ function App() {
   const [query, setQuery] = useState("");
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false);
   const navigate = useNavigate();
 
   const API_KEY = "1c38d2ed";
 
   const searchMovies = async () => {
     setLoading(true);
-    try {
-      const res = await axios.get(
-        `https://www.omdbapi.com/?s=${query}&apikey=${API_KEY}`
-      );
-      setMovies(res.data.Search || []);
-    } catch (error) {
-      console.error("Error fetching movies:", error);
-    }
+    setSearched(true);   // ✅ mark that search happened
+
+    const res = await axios.get(
+      `https://www.omdbapi.com/?s=${query}&apikey=${API_KEY}`
+    );
+
+    setMovies(res.data.Search || []);
     setLoading(false);
   };
 
@@ -53,7 +53,7 @@ function App() {
             )}
 
             {/* No Results */}
-            {!loading && movies.length === 0 && query && (
+            {!loading && searched && movies.length === 0 && (
               <p className="mt-3 text-danger">No results found 😢</p>
             )}
 
